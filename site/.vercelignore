@@ -1,0 +1,8 @@
+# Vercel builds from source (npm ci && npm run build): upload only what the build needs.
+node_modules
+dist
+.preview
+.vercel
+.env*
+design-ref
+reports

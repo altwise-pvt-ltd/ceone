@@ -1,0 +1,16 @@
+# Source documents (supplier brochure, trademark papers, etc.) stay local only.
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.odt
+*.ods
+*.odp
+*.rtf
+~$*
+
+# Exception: the catalogue the site serves at /downloads/ceone-catalogue.pdf
+!site/src/downloads/*.pdf

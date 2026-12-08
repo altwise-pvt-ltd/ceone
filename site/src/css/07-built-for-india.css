@@ -1,0 +1,51 @@
+/* Section-specific CSS for 07-built-for-india (only what Tailwind utilities and the motion contract cannot express). */
+
+/* ---- Motion (BRIEF.md › Motion) ----------------------------------------------------------------------------
+   The head runs eyebrow → title → intro → link; the bento cards follow, cascading from the top-left card to the
+   bottom-right one (their data-reveal-delay steps). Spec values simply rise with their card. */
+
+/* Below the 6-track desktop grid the cards stack (1 or 2 columns) and each one arrives on its own as it scrolls in,
+   so the desktop cascade would only add waiting: the first card keeps its step after the head, the rest start at
+   once, with the right-hand card of each 2-column row one stagger step behind its partner. */
+@media (width < 80rem) {
+  .motion [data-section="07-built-for-india"] .bfi-card:not(:first-child) {
+    --reveal-delay: 0s;
+  }
+}
+@media (48rem <= width < 80rem) {
+  .motion [data-section="07-built-for-india"] .bfi-card:nth-child(odd):not(:first-child) {
+    --reveal-delay: var(--motion-stagger);
+  }
+}
+
+/* Lights on: the power-cut photo (and the floodlight) come up from dim a beat after their card starts to rise, the
+   way the bulb comes on when the mains goes out. */
+.motion [data-section="07-built-for-india"] .bfi-card.is-in .bfi-light {
+  animation: ce-lights-on calc(var(--motion-image) + 0.4s) var(--ease-luxe) calc(var(--reveal-delay, 0s) + 0.2s) backwards;
+}
+
+/* Supply wave: drawn by scroll from the left as the chart comes into view, on the luxe curve. The range starts just
+   after the card has been revealed (at every width), most of the wave sweeps in as the chart rises into view, and the
+   last swing settles as the chart nears the middle of the screen.
+   Scroll-driven animations are a progressive enhancement, and like every reveal they run only under .motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .motion [data-section="07-built-for-india"] .bfi-chart {
+      view-timeline-name: --bfi-chart;
+    }
+    .motion [data-section="07-built-for-india"] .bfi-wave {
+      animation: bfi-wave-draw var(--ease-luxe) both;
+      animation-timeline: --bfi-chart;
+      animation-range: entry 40% cover 50%;
+    }
+  }
+}
+
+@keyframes bfi-wave-draw {
+  from {
+    clip-path: inset(-4px 100% -4px -4px);
+  }
+  to {
+    clip-path: inset(-4px -4px -4px -4px);
+  }
+}

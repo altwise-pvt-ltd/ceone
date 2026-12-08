@@ -1,0 +1,199 @@
+<!-- 06 · Bestsellers (design node wTF8A). Filter chips drive src/js/filters.js (data-filter + aria-pressed → data-tags, count in the aria-live status).
+     ≥1024: four-up grid as designed. <1024: chips and cards become horizontal snap rails. -->
+<section data-section="06-bestsellers" id="bestsellers" aria-labelledby="bestsellers-title" class="bg-canvas pt-16 pb-20 md:pt-20 md:pb-24 xl:pt-24 xl:pb-30">
+  <div class="container-page">
+    <div class="flex items-end justify-between gap-6">
+      <h2 id="bestsellers-title" data-reveal="title" class="h2 text-balance lg:leading-[1.2]">Bestsellers</h2>
+      <a href="/shop" data-reveal data-reveal-delay="1" class="group/arrow link-arrow mb-1 shrink-0 underline decoration-ink decoration-1 underline-offset-[6px] hover:decoration-transparent lg:mb-[5px]">
+        Shop all lighting
+        <svg class="size-4 motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-luxe motion-safe:group-hover/arrow:translate-x-1 motion-safe:group-focus-visible/arrow:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+    </div>
+
+    <div class="-mx-5 mt-7 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mt-9 lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+      <div role="group" aria-label="Filter bestsellers" data-reveal="fade" data-reveal-delay="2" class="flex w-max gap-2 md:gap-2.5">
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="bestsellers-grid" class="inline-grid min-h-11 shrink-0 place-items-center rounded-full border border-hairline px-[18px] py-2 text-[15px] leading-[1.2] font-medium text-ink transition-colors hover:border-ink/40 hover:bg-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-white aria-pressed:hover:bg-ink-hover lg:min-h-9">
+          <span class="col-start-1 row-start-1">All</span><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">All</span>
+        </button>
+        <button type="button" data-filter="home" aria-pressed="false" aria-controls="bestsellers-grid" class="inline-grid min-h-11 shrink-0 place-items-center rounded-full border border-hairline px-[18px] py-2 text-[15px] leading-[1.2] font-medium text-ink transition-colors hover:border-ink/40 hover:bg-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-white aria-pressed:hover:bg-ink-hover lg:min-h-9">
+          <span class="col-start-1 row-start-1">For homes</span><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">For homes</span>
+        </button>
+        <button type="button" data-filter="industry" aria-pressed="false" aria-controls="bestsellers-grid" class="inline-grid min-h-11 shrink-0 place-items-center rounded-full border border-hairline px-[18px] py-2 text-[15px] leading-[1.2] font-medium text-ink transition-colors hover:border-ink/40 hover:bg-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-white aria-pressed:hover:bg-ink-hover lg:min-h-9">
+          <span class="col-start-1 row-start-1">For industry</span><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">For industry</span>
+        </button>
+        <button type="button" data-filter="bulbs" aria-pressed="false" aria-controls="bestsellers-grid" class="inline-grid min-h-11 shrink-0 place-items-center rounded-full border border-hairline px-[18px] py-2 text-[15px] leading-[1.2] font-medium text-ink transition-colors hover:border-ink/40 hover:bg-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-white aria-pressed:hover:bg-ink-hover lg:min-h-9">
+          <span class="col-start-1 row-start-1">Bulbs</span><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Bulbs</span>
+        </button>
+        <button type="button" data-filter="downlights" aria-pressed="false" aria-controls="bestsellers-grid" class="inline-grid min-h-11 shrink-0 place-items-center rounded-full border border-hairline px-[18px] py-2 text-[15px] leading-[1.2] font-medium text-ink transition-colors hover:border-ink/40 hover:bg-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-white aria-pressed:hover:bg-ink-hover lg:min-h-9">
+          <span class="col-start-1 row-start-1">Downlights</span><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Downlights</span>
+        </button>
+        <button type="button" data-filter="flood" aria-pressed="false" aria-controls="bestsellers-grid" class="inline-grid min-h-11 shrink-0 place-items-center rounded-full border border-hairline px-[18px] py-2 text-[15px] leading-[1.2] font-medium text-ink transition-colors hover:border-ink/40 hover:bg-white aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-white aria-pressed:hover:bg-ink-hover lg:min-h-9">
+          <span class="col-start-1 row-start-1">Flood lights</span><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Flood lights</span>
+        </button>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <ul id="bestsellers-grid" role="list" data-reveal-stagger data-reveal-delay="2" class="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto max-lg:overflow-y-hidden px-5 pt-1 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mt-8 lg:mx-0 lg:mt-[52px] lg:grid lg:grid-cols-4 lg:overflow-visible lg:p-0 xl:gap-6 [&::-webkit-scrollbar]:hidden">
+      <!-- LED bulb -->
+      <li data-tags="home bulbs" class="group relative flex w-[80%] shrink-0 snap-start flex-col sm:w-[44%] md:w-[38%] lg:w-auto">
+        <div class="spotlight relative aspect-[302/380] overflow-hidden bg-surface">
+          <img src="assets/img/led-bulb.webp" width="900" height="501" alt="White LED bulb with a B22 pin base" loading="lazy" decoding="async" class="absolute top-[18.4%] left-[8.6%] h-[63.2%] w-[82.8%] object-contain media-zoom" />
+          <div class="absolute top-5 right-16 left-4 flex flex-wrap gap-1.5">
+            <span class="rounded-full bg-canvas px-[11px] py-[5px] text-xs leading-[1.2] font-semibold text-ink">Bestseller</span>
+          </div>
+        </div>
+        <button type="button" data-wishlist aria-pressed="false" aria-label="Save LED bulb to wishlist" class="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-canvas text-ink transition-colors before:absolute before:-inset-1 before:content-[''] hover:bg-white hover:text-blue aria-pressed:text-blue aria-pressed:*:fill-current">
+          <svg class="size-[17px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
+        </button>
+        <div class="mt-[18px] flex flex-1 flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <h3 class="text-lg leading-tight font-medium text-ink xl:leading-[1.2]">
+              <a href="/products/led-bulb" class="transition-colors group-hover:text-blue after:absolute after:inset-0 after:content-['']">LED bulb</a>
+            </h3>
+            <p class="text-[15px] leading-snug text-body xl:leading-[1.2]">B22 or E27 base, 5W to 23W</p>
+          </div>
+          <p class="flex min-h-[18px] items-center gap-1.5 text-[13px] leading-none tabular-nums" data-placeholder="rating">
+            <svg class="size-3.5 shrink-0 text-blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>
+            <span class="font-semibold text-ink"><span class="sr-only">Rated </span>4.6<span class="sr-only"> out of 5</span></span>
+            <span class="text-body">(1,284 reviews)</span>
+          </p>
+          <ul role="list" aria-label="Key specs" class="flex flex-wrap gap-1.5 xl:gap-2">
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">90–300V</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">4KV surge</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">PF &gt;0.9</li>
+          </ul>
+          <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 pt-1 tabular-nums" data-placeholder="price">
+            <span class="text-xl leading-tight font-semibold text-ink"><span class="sr-only">Price </span>₹99</span>
+            <s class="text-sm text-body"><span class="sr-only">MRP </span>₹150</s>
+            <span class="text-sm font-semibold text-blue">34% off</span>
+          </p>
+        </div>
+        <button type="button" class="btn-secondary relative z-10 mt-[18px] w-full gap-2 py-[13px] text-sm">
+          <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>
+          Add to cart<span class="sr-only">: LED bulb</span>
+        </button>
+      </li>
+
+      <!-- Rechargeable LED bulb -->
+      <li data-tags="home bulbs" class="group relative flex w-[80%] shrink-0 snap-start flex-col sm:w-[44%] md:w-[38%] lg:w-auto">
+        <div class="spotlight relative aspect-[302/380] overflow-hidden bg-surface">
+          <img src="assets/img/rechargeable-bulb.webp" width="449" height="900" alt="Rechargeable LED bulb with a B22 base and a silver band" loading="lazy" decoding="async" class="absolute top-[9.5%] left-[20.2%] h-[78.9%] w-[59.6%] object-contain media-zoom" />
+          <div class="absolute top-5 right-16 left-4 flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-canvas px-[11px] py-[5px] text-xs leading-[1.2] font-semibold text-ink"><span class="size-1.5 rounded-full bg-blue" aria-hidden="true"></span>For homes</span>
+          </div>
+        </div>
+        <button type="button" data-wishlist aria-pressed="false" aria-label="Save Rechargeable LED bulb to wishlist" class="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-canvas text-ink transition-colors before:absolute before:-inset-1 before:content-[''] hover:bg-white hover:text-blue aria-pressed:text-blue aria-pressed:*:fill-current">
+          <svg class="size-[17px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
+        </button>
+        <div class="mt-[18px] flex flex-1 flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <h3 class="text-lg leading-tight font-medium text-ink xl:leading-[1.2]">
+              <a href="/products/rechargeable-led-bulb" class="transition-colors group-hover:text-blue after:absolute after:inset-0 after:content-['']">Rechargeable LED bulb</a>
+            </h3>
+            <p class="text-[15px] leading-snug text-body xl:leading-[1.2]">9W or 12W, B22 or E27 base</p>
+          </div>
+          <p class="flex min-h-[18px] items-center gap-1.5 text-[13px] leading-none tabular-nums" data-placeholder="rating">
+            <svg class="size-3.5 shrink-0 text-blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>
+            <span class="font-semibold text-ink"><span class="sr-only">Rated </span>4.5<span class="sr-only"> out of 5</span></span>
+            <span class="text-body">(862 reviews)</span>
+          </p>
+          <ul role="list" aria-label="Key specs" class="flex flex-wrap gap-1.5 xl:gap-2">
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">4–4.5 hr backup</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">LiFePO4</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">90–300V</li>
+          </ul>
+          <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 pt-1 tabular-nums" data-placeholder="price">
+            <span class="text-xl leading-tight font-semibold text-ink"><span class="sr-only">Price </span>₹349</span>
+            <s class="text-sm text-body"><span class="sr-only">MRP </span>₹549</s>
+            <span class="text-sm font-semibold text-blue">36% off</span>
+          </p>
+        </div>
+        <button type="button" class="btn-secondary relative z-10 mt-[18px] w-full gap-2 py-[13px] text-sm">
+          <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>
+          Add to cart<span class="sr-only">: Rechargeable LED bulb</span>
+        </button>
+      </li>
+
+      <!-- LED downlight -->
+      <li data-tags="home downlights" class="group relative flex w-[80%] shrink-0 snap-start flex-col sm:w-[44%] md:w-[38%] lg:w-auto">
+        <div class="spotlight relative aspect-[302/380] overflow-hidden bg-surface">
+          <img src="assets/img/downlight-round.webp" width="573" height="602" alt="Round recessed LED downlight with a white frosted face" loading="lazy" decoding="async" class="absolute top-[15.8%] left-[15.2%] h-[65.8%] w-[69.5%] object-contain media-zoom" />
+          <div class="absolute top-5 right-16 left-4 flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-canvas px-[11px] py-[5px] text-xs leading-[1.2] font-semibold text-ink"><span class="size-1.5 rounded-full bg-blue" aria-hidden="true"></span>For homes</span>
+          </div>
+        </div>
+        <button type="button" data-wishlist aria-pressed="false" aria-label="Save LED downlight to wishlist" class="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-canvas text-ink transition-colors before:absolute before:-inset-1 before:content-[''] hover:bg-white hover:text-blue aria-pressed:text-blue aria-pressed:*:fill-current">
+          <svg class="size-[17px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
+        </button>
+        <div class="mt-[18px] flex flex-1 flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <h3 class="text-lg leading-tight font-medium text-ink xl:leading-[1.2]">
+              <a href="/products/led-downlight" class="transition-colors group-hover:text-blue after:absolute after:inset-0 after:content-['']">LED downlight</a>
+            </h3>
+            <p class="text-[15px] leading-snug text-body xl:leading-[1.2]">Round or square, 5W to 20W</p>
+          </div>
+          <p class="flex min-h-[18px] items-center gap-1.5 text-[13px] leading-none tabular-nums" data-placeholder="rating">
+            <svg class="size-3.5 shrink-0 text-blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>
+            <span class="font-semibold text-ink"><span class="sr-only">Rated </span>4.7<span class="sr-only"> out of 5</span></span>
+            <span class="text-body">(418 reviews)</span>
+          </p>
+          <ul role="list" aria-label="Key specs" class="flex flex-wrap gap-1.5 xl:gap-2">
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">PF &gt;0.95</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">4KV surge</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">&gt;90% efficient</li>
+          </ul>
+          <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 pt-1 tabular-nums" data-placeholder="price">
+            <span class="text-xl leading-tight font-semibold text-ink"><span class="sr-only">Price </span>₹299</span>
+            <s class="text-sm text-body"><span class="sr-only">MRP </span>₹450</s>
+            <span class="text-sm font-semibold text-blue">34% off</span>
+          </p>
+        </div>
+        <button type="button" class="btn-secondary relative z-10 mt-[18px] w-full gap-2 py-[13px] text-sm">
+          <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>
+          Add to cart<span class="sr-only">: LED downlight</span>
+        </button>
+      </li>
+
+      <!-- LED flood light -->
+      <li data-tags="industry flood" class="group relative flex w-[80%] shrink-0 snap-start flex-col sm:w-[44%] md:w-[38%] lg:w-auto">
+        <div class="spotlight relative aspect-[302/380] overflow-hidden bg-surface">
+          <img src="assets/img/flood-light.webp" width="542" height="635" alt="LED flood light with a dark grey body and an adjustable mounting bracket" loading="lazy" decoding="async" class="absolute top-[17.6%] left-[15.2%] h-[64.7%] w-[69.5%] object-contain media-zoom" />
+          <div class="absolute top-5 right-16 left-4 flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-canvas px-[11px] py-[5px] text-xs leading-[1.2] font-semibold text-ink"><span class="size-1.5 rounded-full bg-ink" aria-hidden="true"></span>For industry</span>
+          </div>
+        </div>
+        <button type="button" data-wishlist aria-pressed="false" aria-label="Save LED flood light to wishlist" class="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-canvas text-ink transition-colors before:absolute before:-inset-1 before:content-[''] hover:bg-white hover:text-blue aria-pressed:text-blue aria-pressed:*:fill-current">
+          <svg class="size-[17px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
+        </button>
+        <div class="mt-[18px] flex flex-1 flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <h3 class="text-lg leading-tight font-medium text-ink xl:leading-[1.2]">
+              <a href="/products/led-flood-light" class="transition-colors group-hover:text-blue after:absolute after:inset-0 after:content-['']">LED flood light</a>
+            </h3>
+            <p class="text-[15px] leading-snug text-body xl:leading-[1.2]">50W to 400W, for yards and sites</p>
+          </div>
+          <p class="flex min-h-[18px] items-center gap-1.5 text-[13px] leading-none tabular-nums" data-placeholder="rating">
+            <svg class="size-3.5 shrink-0 text-blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>
+            <span class="font-semibold text-ink"><span class="sr-only">Rated </span>4.6<span class="sr-only"> out of 5</span></span>
+            <span class="text-body">(96 reviews)</span>
+          </p>
+          <ul role="list" aria-label="Key specs" class="flex flex-wrap gap-1.5 xl:gap-2">
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">IP66</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">10KV surge</li>
+            <li class="rounded-full border border-hairline px-2 py-[3px] sm:px-2.5 text-[13px] leading-[1.2] font-medium text-body tabular-nums">&gt;90% efficient</li>
+          </ul>
+          <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 pt-1 tabular-nums" data-placeholder="price">
+            <span class="text-xl leading-tight font-semibold text-ink"><span class="sr-only">Price </span>₹1,299</span>
+            <s class="text-sm text-body"><span class="sr-only">MRP </span>₹1,999</s>
+            <span class="text-sm font-semibold text-blue">35% off</span>
+          </p>
+        </div>
+        <button type="button" class="btn-secondary relative z-10 mt-[18px] w-full gap-2 py-[13px] text-sm">
+          <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>
+          Add to cart<span class="sr-only">: LED flood light</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>

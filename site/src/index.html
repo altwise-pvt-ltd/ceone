@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CEONE | LED lighting for homes and industry, made for Indian power</title>
+    <meta
+      name="description"
+      content="LED bulbs, downlights and panels for homes, and flood, highbay, street and solar lights for industry. Built for 90–300V supply, with surge protection and trade pricing on bulk orders. CEONE Electronics, Pune."
+    />
+    <meta name="theme-color" content="#052952" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/icon-32.png" />
+    <link rel="apple-touch-icon" href="assets/logo/icon-180.png" />
+    <link rel="preload" href="assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script>
+      // Motion opt-in, before first paint so revealed content never flashes (BRIEF.md › Motion).
+      // Only when reduced motion is off; if motion.js hasn't marked itself ready within 3s, show everything.
+      (function (d) {
+        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (!("motionReady" in d.dataset)) d.classList.remove("motion");
+        }, 3000);
+      })(document.documentElement);
+    </script>
+
+    <!-- {{site}} is the production origin, filled in by tools/build.mjs (SITE_URL, or Vercel's production URL). -->
+    <link rel="canonical" href="{{site}}/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CEONE" />
+    <meta property="og:url" content="{{site}}/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="CEONE | LED lighting for homes and industry" />
+    <meta property="og:description" content="From living rooms to factory floors. LED lighting built for Indian power." />
+    <!-- Share card: tools/og-card.mjs renders it (JPEG, because not every app accepts WebP previews). -->
+    <meta property="og:image" content="{{site}}/assets/img/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CEONE: LED lighting for homes and industry, from living rooms to factory floors" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "CEONE Electronics Pvt. Ltd.",
+        "brand": "CEONE",
+        "slogan": "Building a smarter tomorrow",
+        "url": "{{site}}/",
+        "logo": "{{site}}/assets/logo/ceone-logo.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Wakad, Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- @include sections/01-announcement.html -->
+    <!-- @include sections/02-header.html -->
+
+    <main id="main">
+      <!-- @include sections/03-hero.html -->
+      <!-- @include sections/04-promises.html -->
+      <!-- @include sections/05-categories.html -->
+      <!-- @include sections/06-bestsellers.html -->
+      <!-- @include sections/07-built-for-india.html -->
+      <!-- @include sections/08-spaces.html -->
+      <!-- @include sections/09-bulk.html -->
+      <!-- @include sections/10-support.html -->
+    </main>
+
+    <!-- @include sections/11-footer.html -->
+
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/carousel.js" defer></script>
+    <script src="assets/js/filters.js" defer></script>
+    <script src="assets/js/motion.js" defer></script>
+  </body>
+</html>

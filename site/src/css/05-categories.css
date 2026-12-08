@@ -1,0 +1,26 @@
+/* Section-specific CSS for 05-categories (only what Tailwind utilities cannot express: keyframes, masks, complex gradients). */
+
+/* Motion: each audience rail is one stagger group (src/css/motion.css). Its lead photo opens like the signature image
+   reveal (the frame widens from a slight inset crop) instead of rising, and every picture in the rail lights on as its
+   tile arrives: the photo settles from a slight zoom while its light comes up, and the product cut-outs brighten from
+   dim, like a lamp being switched on. Everything keys on .is-in, so without .motion nothing here applies. */
+.motion [data-section="05-categories"] [data-reveal-stagger] > .is-in:first-child {
+  animation-name: ce-frame;
+  animation-duration: var(--motion-image);
+}
+.motion [data-section="05-categories"] [data-reveal-stagger] > .is-in img {
+  animation: ce-lights-on calc(var(--motion-image) + 0.4s) var(--ease-luxe) var(--reveal-delay, 0s) backwards;
+}
+
+/* Head links: their text underline melts away (300ms) while link-arrow's gradient rule sweeps in, instead of
+   vanishing at once. link-arrow's own timing is kept; under reduced motion only the short colour fade remains. */
+[data-section="05-categories"] .link-arrow {
+  transition:
+    background-size 0.7s var(--ease-luxe),
+    text-decoration-color 0.3s var(--ease-out-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-section="05-categories"] .link-arrow {
+    transition: text-decoration-color 0.2s var(--ease-out-soft);
+  }
+}

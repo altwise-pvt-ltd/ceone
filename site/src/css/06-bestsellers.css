@@ -1,0 +1,49 @@
+/* Section-specific CSS for 06-bestsellers (only what Tailwind utilities cannot express: keyframes, masks, complex gradients). */
+
+/* Motion, scroll reveal: the cards are one stagger group (src/css/motion.css). As each card rises, its product cut-out
+   lights on: it settles from a slight zoom while it brightens from dim, like a lamp being switched on. */
+.motion [data-section="06-bestsellers"] [data-reveal-stagger] > .is-in img {
+  animation: ce-lights-on calc(var(--motion-image) + 0.4s) var(--ease-luxe) var(--reveal-delay, 0s) backwards;
+}
+
+/* Motion, filter changes: cards shown again by a filter fade in and rise 12px over 0.4s, a step apart (--enter-delay).
+   filters.js holds data-entering for one frame. Under reduced motion it is a 0.2s fade only. */
+[data-section="06-bestsellers"] [data-tags] {
+  transition:
+    opacity 0.4s var(--ease-luxe) var(--enter-delay, 0s),
+    translate 0.4s var(--ease-luxe) var(--enter-delay, 0s);
+}
+[data-section="06-bestsellers"] [data-tags][data-entering] {
+  opacity: 0;
+  translate: 0 12px;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-section="06-bestsellers"] [data-tags] {
+    transition: opacity 0.2s var(--ease-out-soft);
+  }
+  [data-section="06-bestsellers"] [data-tags][data-entering] {
+    translate: none;
+    transition: none;
+  }
+}
+
+/* display:none restarts CSS animations, so a card shown again by a filter would replay its scroll reveal on top of the
+   filter fade. filters.js marks such cards data-settled; from then on they only ever use the filter fade. */
+.motion [data-section="06-bestsellers"] [data-reveal-stagger] > [data-settled],
+.motion [data-section="06-bestsellers"] [data-reveal-stagger] > [data-settled] img {
+  animation: none;
+}
+
+/* Head links: their text underline melts away (300ms) while link-arrow's gradient rule sweeps in, instead of
+   vanishing at once. link-arrow's own timing is kept; under reduced motion only the short colour fade remains. */
+[data-section="06-bestsellers"] .link-arrow {
+  transition:
+    background-size 0.7s var(--ease-luxe),
+    text-decoration-color 0.3s var(--ease-out-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-section="06-bestsellers"] .link-arrow {
+    transition: text-decoration-color 0.2s var(--ease-out-soft);
+  }
+}

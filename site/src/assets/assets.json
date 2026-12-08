@@ -1,0 +1,321 @@
+{
+ "door-home": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/door-home-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/door-home-1600.webp",
+    "w": 1600,
+    "h": 1067
+   }
+  }
+ },
+ "door-industry": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/door-industry-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/door-industry-1600.webp",
+    "w": 1600,
+    "h": 1067
+   }
+  }
+ },
+ "downlight-round": {
+  "kind": "cutout",
+  "file": "assets/img/downlight-round.webp",
+  "w": 573,
+  "h": 602
+ },
+ "fit-bulb": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/fit-bulb-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/fit-bulb-1600.webp",
+    "w": 1000,
+    "h": 667
+   }
+  }
+ },
+ "flood-light": {
+  "kind": "cutout",
+  "file": "assets/img/flood-light.webp",
+  "w": 542,
+  "h": 635
+ },
+ "high-mast": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/high-mast-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/high-mast-1600.webp",
+    "w": 1000,
+    "h": 667
+   }
+  }
+ },
+ "highbay": {
+  "kind": "cutout",
+  "file": "assets/img/highbay.webp",
+  "w": 521,
+  "h": 647
+ },
+ "led-bulb": {
+  "kind": "cutout",
+  "file": "assets/img/led-bulb.webp",
+  "w": 900,
+  "h": 501
+ },
+ "living-evening": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/living-evening-800.webp",
+    "w": 800,
+    "h": 359
+   },
+   "1600": {
+    "file": "assets/img/living-evening-1600.webp",
+    "w": 1427,
+    "h": 641
+   }
+  }
+ },
+ "office-panels": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/office-panels-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/office-panels-1600.webp",
+    "w": 1000,
+    "h": 667
+   }
+  }
+ },
+ "panel-2x2": {
+  "kind": "cutout",
+  "file": "assets/img/panel-2x2.webp",
+  "w": 729,
+  "h": 900
+ },
+ "power-cut-bulb": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/power-cut-bulb-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/power-cut-bulb-1600.webp",
+    "w": 1000,
+    "h": 667
+   }
+  }
+ },
+ "project-solar": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/project-solar-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/project-solar-1600.webp",
+    "w": 1000,
+    "h": 667
+   }
+  }
+ },
+ "project-warehouse": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/project-warehouse-800.webp",
+    "w": 800,
+    "h": 531
+   },
+   "1600": {
+    "file": "assets/img/project-warehouse-1600.webp",
+    "w": 1600,
+    "h": 1062
+   }
+  }
+ },
+ "range-lineup": {
+  "kind": "cutout",
+  "file": "assets/img/range-lineup.webp",
+  "w": 1400,
+  "h": 953
+ },
+ "rechargeable-bulb": {
+  "kind": "cutout",
+  "file": "assets/img/rechargeable-bulb.webp",
+  "w": 449,
+  "h": 900
+ },
+ "solar-street": {
+  "kind": "cutout",
+  "file": "assets/img/solar-street.webp",
+  "w": 900,
+  "h": 735
+ },
+ "space-campus": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/space-campus-800.webp",
+    "w": 800,
+    "h": 470
+   },
+   "1600": {
+    "file": "assets/img/space-campus-1600.webp",
+    "w": 1000,
+    "h": 587
+   }
+  }
+ },
+ "space-factory": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/space-factory-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/space-factory-1600.webp",
+    "w": 1600,
+    "h": 1067
+   }
+  }
+ },
+ "space-home": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/space-home-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/space-home-1600.webp",
+    "w": 1447,
+    "h": 965
+   }
+  }
+ },
+ "space-kitchen": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/space-kitchen-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/space-kitchen-1600.webp",
+    "w": 1000,
+    "h": 667
+   }
+  }
+ },
+ "space-street": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/space-street-800.webp",
+    "w": 800,
+    "h": 534
+   },
+   "1600": {
+    "file": "assets/img/space-street-1600.webp",
+    "w": 1000,
+    "h": 667
+   }
+  }
+ },
+ "stadium": {
+  "kind": "photo",
+  "sizes": {
+   "800": {
+    "file": "assets/img/stadium-800.webp",
+    "w": 800,
+    "h": 418
+   },
+   "1600": {
+    "file": "assets/img/stadium-1600.webp",
+    "w": 1600,
+    "h": 835
+   }
+  }
+ },
+ "street-light": {
+  "kind": "cutout",
+  "file": "assets/img/street-light.webp",
+  "w": 397,
+  "h": 900
+ },
+ "tube-light": {
+  "kind": "cutout",
+  "file": "assets/img/tube-light.webp",
+  "w": 900,
+  "h": 503
+ },
+ "wellglass": {
+  "kind": "cutout",
+  "file": "assets/img/wellglass.webp",
+  "w": 900,
+  "h": 791
+ },
+ "ceone-wordmark": {
+  "kind": "logo",
+  "file": "assets/logo/ceone-wordmark.webp",
+  "png": "assets/logo/ceone-wordmark.png",
+  "w": 640,
+  "h": 160
+ },
+ "ceone-wordmark-reverse": {
+  "kind": "logo",
+  "file": "assets/logo/ceone-wordmark-reverse.webp",
+  "png": "assets/logo/ceone-wordmark-reverse.png",
+  "w": 640,
+  "h": 160
+ },
+ "ceone-logo": {
+  "kind": "logo",
+  "file": "assets/logo/ceone-logo.webp",
+  "png": "assets/logo/ceone-logo.png",
+  "w": 640,
+  "h": 192
+ },
+ "ceone-logo-reverse": {
+  "kind": "logo",
+  "file": "assets/logo/ceone-logo-reverse.webp",
+  "png": "assets/logo/ceone-logo-reverse.png",
+  "w": 640,
+  "h": 192
+ }
+}

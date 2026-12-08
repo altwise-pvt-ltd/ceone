@@ -1,0 +1,4 @@
+/* Section-specific CSS for 08-spaces (only what Tailwind utilities and the motion contract cannot express).
+   Nothing needed at present: the link hairline, the photo zoom and the reveals all come from the shared utilities and
+   the attribute contract (BRIEF.md › Motion). Each card's link is stretched over the whole card, so hovering anywhere
+   on the card draws the link's gradient rule and zooms its photo. */

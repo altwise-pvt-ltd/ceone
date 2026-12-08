@@ -1,0 +1,207 @@
+/* CEONE motion system: "lights up".
+   Content arrives the way a room comes up on a dimmer: slowly, softly, from dim and slightly out of focus to clear.
+   The attribute contract and the rules are in BRIEF.md › Motion. All timing uses --ease-luxe (long expo-out).
+
+   Reveals are opt-in through the .motion class on <html>, which the inline script in <head> sets only when the
+   visitor has not asked for reduced motion. Without it (reduced motion, no JS, print), nothing is hidden and the
+   page is exactly its at-rest state. Animations use `backwards` fill: once they end, the element's own styles
+   apply again, so no transform, filter or clip-path lingers after a reveal. */
+
+:root {
+  --motion-reveal: 1.1s; /* rise, fade */
+  --motion-title: 1.3s; /* headings clearing from blur */
+  --motion-image: 1.6s; /* frames opening, photos lighting up */
+  --motion-stagger: 90ms; /* step between siblings in a [data-reveal-stagger] group */
+  --motion-rise: 28px; /* travel for rising content */
+}
+
+@keyframes ce-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-rise), 0);
+  }
+}
+@keyframes ce-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ce-title {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.3em, 0);
+    filter: blur(8px);
+  }
+}
+/* A line rising out of its mask (see [data-reveal="lines"]). */
+@keyframes ce-line {
+  from {
+    transform: translate3d(0, 120%, 0);
+  }
+}
+/* Rules, dashes and progress lines drawing in from the left (set transform-origin: left). */
+@keyframes ce-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* An image frame opening from a slightly inset crop. clip-path needs an explicit end: it can't interpolate to none. */
+@keyframes ce-frame {
+  from {
+    opacity: 0;
+    clip-path: inset(6% 6% 6% 6%);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* The photo inside: settles from a slight zoom while its light comes up. Safe for LCP images (never transparent). */
+@keyframes ce-lights-on {
+  from {
+    transform: scale(1.12);
+    filter: brightness(0.55) saturate(0.75);
+  }
+}
+/* Scroll-linked drift for large editorial photos (on a wrapper, see [data-parallax]). */
+@keyframes ce-parallax {
+  from {
+    transform: translate3d(0, -4%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(0, 4%, 0) scale(1.1);
+  }
+}
+
+/* ---- Reveal states --------------------------------------------------------------------------------------- */
+
+.motion [data-reveal]:not(.is-in),
+.motion [data-reveal-stagger] > :not(.is-in) {
+  opacity: 0;
+}
+
+.motion :is([data-reveal], [data-reveal-stagger] > *).is-in {
+  animation: ce-rise var(--motion-reveal) var(--ease-luxe) var(--reveal-delay, 0s) backwards;
+}
+.motion [data-reveal="fade"].is-in {
+  animation-name: ce-fade;
+  animation-duration: 1.4s;
+}
+.motion [data-reveal="title"].is-in {
+  animation-name: ce-title;
+  animation-duration: var(--motion-title);
+}
+.motion [data-reveal="draw"].is-in {
+  animation-name: ce-draw;
+  animation-duration: var(--motion-image);
+  transform-origin: left center;
+}
+.motion [data-reveal="image"].is-in {
+  animation-name: ce-frame;
+  animation-duration: var(--motion-image);
+}
+.motion [data-reveal="image"].is-in img {
+  animation: ce-lights-on calc(var(--motion-image) + 0.4s) var(--ease-luxe) var(--reveal-delay, 0s) backwards;
+}
+
+/* Lines: each child of the heading is a mask; its own single child is the line that rises (it must be display
+   block or inline-block: transforms don't apply to inline boxes). The mask's clip reaches past its box so
+   ascenders, descenders and gradient text are never cut at rest. */
+.motion [data-reveal="lines"].is-in {
+  animation: none;
+}
+.motion [data-reveal="lines"] > * {
+  clip-path: inset(-0.25em -0.5em -0.2em -0.5em);
+}
+.motion [data-reveal="lines"].is-in > * > * {
+  animation: ce-line 1.2s var(--ease-luxe) calc(var(--reveal-delay, 0s) + var(--line, 0) * 110ms) backwards;
+}
+.motion [data-reveal="lines"] > :nth-child(2) {
+  --line: 1;
+}
+.motion [data-reveal="lines"] > :nth-child(3) {
+  --line: 2;
+}
+.motion [data-reveal="lines"] > :nth-child(n + 4) {
+  --line: 3;
+}
+
+/* Eyebrows: the gradient dash draws in shortly after the block it sits in is revealed. */
+.motion .is-in .eyebrow::before,
+.motion .eyebrow.is-in::before {
+  transform-origin: left center;
+  animation: ce-draw 0.9s var(--ease-luxe) calc(var(--reveal-delay, 0s) + 0.2s) backwards;
+}
+
+/* ---- Timing ---------------------------------------------------------------------------------------------- */
+
+/* data-reveal-delay="1".."5": 120ms steps. On a stagger group it delays the whole group. */
+.motion [data-reveal-delay="1"] {
+  --reveal-delay: 0.12s;
+  --stagger-base: 0.12s;
+}
+.motion [data-reveal-delay="2"] {
+  --reveal-delay: 0.24s;
+  --stagger-base: 0.24s;
+}
+.motion [data-reveal-delay="3"] {
+  --reveal-delay: 0.36s;
+  --stagger-base: 0.36s;
+}
+.motion [data-reveal-delay="4"] {
+  --reveal-delay: 0.48s;
+  --stagger-base: 0.48s;
+}
+.motion [data-reveal-delay="5"] {
+  --reveal-delay: 0.6s;
+  --stagger-base: 0.6s;
+}
+
+/* Stagger: children step in 90ms apart; from the 9th on they arrive together, so long lists never drag. */
+.motion [data-reveal-stagger] > * {
+  --reveal-delay: calc(var(--stagger-base, 0s) + var(--stagger-i, 0) * var(--motion-stagger));
+}
+.motion [data-reveal-stagger] > :nth-child(2) {
+  --stagger-i: 1;
+}
+.motion [data-reveal-stagger] > :nth-child(3) {
+  --stagger-i: 2;
+}
+.motion [data-reveal-stagger] > :nth-child(4) {
+  --stagger-i: 3;
+}
+.motion [data-reveal-stagger] > :nth-child(5) {
+  --stagger-i: 4;
+}
+.motion [data-reveal-stagger] > :nth-child(6) {
+  --stagger-i: 5;
+}
+.motion [data-reveal-stagger] > :nth-child(7) {
+  --stagger-i: 6;
+}
+.motion [data-reveal-stagger] > :nth-child(n + 8) {
+  --stagger-i: 7;
+}
+
+/* ---- Parallax (CSS only, scroll-driven, progressive enhancement) ----------------------------------------- */
+/* [data-parallax] goes on an absolutely positioned wrapper that fills an overflow-hidden frame and holds the
+   <img>. The wrapper drifts; the image keeps its own hover zoom and lights-on reveal without conflict. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-parallax] {
+      animation: ce-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@media print {
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

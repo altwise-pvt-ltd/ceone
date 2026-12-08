@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | CEONE</title>
+    <meta name="description" content="This CEONE page has moved or isn't live yet. Find LED lighting for homes and industry on the home page." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#052952" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/icon-32.png" />
+    <link rel="apple-touch-icon" href="assets/logo/icon-180.png" />
+    <link rel="preload" href="assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script>
+      // Motion opt-in, as in index.html (BRIEF.md › Motion).
+      (function (d) {
+        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (!("motionReady" in d.dataset)) d.classList.remove("motion");
+        }, 3000);
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <!-- Served by Vercel (and npm run dev/start) for any path that doesn't exist, so every asset path is root-relative
+         in the build. Many nav links point at pages that aren't built yet: this page sends visitors back to the range. -->
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- @include sections/01-announcement.html -->
+    <!-- @include sections/02-header.html -->
+
+    <main id="main">
+      <section data-section="404-not-found" aria-labelledby="not-found-title" class="bg-canvas py-14 sm:py-20 lg:py-24 xl:py-[120px]">
+        <div class="container-page grid items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-14 xl:grid-cols-[minmax(0,560fr)_minmax(0,640fr)] xl:gap-24">
+          <div class="flex flex-col items-start gap-6 sm:gap-7">
+            <p class="eyebrow" data-reveal>Error 404</p>
+            <h1
+              id="not-found-title"
+              data-reveal="lines"
+              data-reveal-delay="1"
+              class="text-[40px] leading-[1.05] font-light tracking-[-1.2px] text-ink sm:text-[52px] sm:tracking-[-1.6px] xl:text-[64px] xl:leading-[1.05] xl:tracking-[-2px]"
+            >
+              <span class="block"><span class="block">The lights are out</span></span>
+              <span class="block"><span class="-mb-[0.12em] block pb-[0.12em] text-brand-gradient">on this page.</span></span>
+            </h1>
+            <p data-reveal data-reveal-delay="3" class="max-w-[34em] text-base/[26px] text-pretty text-body sm:text-lg/[28px]">
+              It has moved, or it isn't live yet while we add our product pages. The full range is one click away, and our
+              team can help with anything else.
+            </p>
+            <div data-reveal data-reveal-delay="4" class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:gap-4">
+              <a href="/" class="btn-primary w-full sm:w-auto">Back to the home page</a>
+              <a href="/#bestsellers" class="btn-secondary w-full sm:w-auto">See bestsellers</a>
+            </div>
+            <ul data-reveal-stagger data-reveal-delay="5" class="mt-2 flex flex-wrap gap-x-8 gap-y-4 border-t border-hairline pt-6 sm:mt-3 sm:pt-7" aria-label="Popular on CEONE">
+              <li><a href="/#categories" class="link-arrow">Shop by category</a></li>
+              <li><a href="/#bulk" class="link-arrow">Bulk and project orders</a></li>
+              <li><a href="/#support" class="link-arrow">Help and support</a></li>
+            </ul>
+          </div>
+
+          <figure data-reveal="image" class="relative aspect-[16/10] overflow-hidden bg-night sm:aspect-[3/2] lg:aspect-auto lg:h-[520px] xl:h-[560px]">
+            <img
+              src="assets/img/power-cut-bulb-800.webp"
+              srcset="assets/img/power-cut-bulb-800.webp 800w, assets/img/power-cut-bulb-1600.webp 1000w"
+              sizes="(min-width: 1280px) 640px, (min-width: 1024px) 45vw, calc(100vw - 40px)"
+              width="1000"
+              height="667"
+              alt="A hand holding a glowing rechargeable LED bulb in a dark room"
+              fetchpriority="high"
+              class="absolute inset-0 size-full object-cover object-[60%_50%]"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include sections/11-footer.html -->
+
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/motion.js" defer></script>
+  </body>
+</html>

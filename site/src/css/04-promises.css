@@ -1,0 +1,24 @@
+/* Section-specific CSS for 04-promises (only what Tailwind utilities cannot express: keyframes, masks, complex gradients). */
+
+/* Motion: the four promises step in as one stagger group (src/css/motion.css). On phones the list draws its hairline
+   cross with a gap-px grid on a hairline background, so the cells themselves must never fade (they would flash as grey
+   blocks). The cells stay lit and their contents rise instead: the icon first, its words a beat behind. The strip is
+   thin, so the travel is shorter than the page default. */
+[data-section="04-promises"] {
+  --motion-rise: 16px;
+}
+.motion [data-section="04-promises"] [data-reveal-stagger] > :not(.is-in) {
+  opacity: 1;
+}
+.motion [data-section="04-promises"] [data-reveal-stagger] > .is-in {
+  animation: none;
+}
+.motion [data-section="04-promises"] [data-reveal-stagger] > :not(.is-in) > * {
+  opacity: 0;
+}
+.motion [data-section="04-promises"] [data-reveal-stagger] > .is-in > * {
+  animation: ce-rise var(--motion-reveal) var(--ease-luxe) var(--reveal-delay, 0s) backwards;
+}
+.motion [data-section="04-promises"] [data-reveal-stagger] > .is-in > :last-child {
+  animation-delay: calc(var(--reveal-delay, 0s) + 0.1s);
+}

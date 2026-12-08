@@ -1,0 +1,654 @@
+<!-- 03-hero: five-slide carousel (designs n5aV4d, L2J77J, Uk7AD, c8ffmV, n7ZMo). Behaviour: src/js/carousel.js -->
+<section
+  id="hero"
+  data-section="03-hero"
+  data-carousel
+  aria-roledescription="carousel"
+  aria-label="CEONE highlights"
+  class="group/carousel relative overflow-x-clip bg-canvas"
+>
+  <!-- All slides share one grid cell, so the hero keeps the height of its tallest slide and never jumps. -->
+  <div id="hero-slides" data-carousel-viewport aria-live="polite" class="grid lg:h-[600px] xl:h-[640px]">
+    <!-- Slide 1: the full range -->
+    <div
+      id="hero-slide-1"
+      data-carousel-slide
+      role="group"
+      aria-roledescription="slide"
+      aria-label="1 of 5"
+      class="bg-canvas"
+    >
+      <div
+        class="container-page flex h-full flex-col gap-6 pt-4 pb-8 sm:gap-8 sm:pt-6 sm:pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-10 lg:py-0 xl:grid-cols-[minmax(0,592fr)_minmax(0,640fr)] xl:gap-x-12"
+      >
+        <div class="hero-copy flex flex-col gap-6 md:max-w-[600px] lg:max-w-none lg:gap-9">
+          <div class="flex flex-col gap-4 lg:gap-6">
+            <p class="hero-eyebrow eyebrow max-sm:text-[12px] max-sm:tracking-[1px]">LED lighting for homes and industry</p>
+            <!-- Each line is a mask (outer span) holding the line that rises out of it (inner span). -->
+            <h1
+              class="text-[40px] leading-[1.05] font-light tracking-[-1.2px] text-ink sm:text-[52px] sm:tracking-[-1.6px] lg:text-[clamp(52px,4.86vw,70px)] lg:leading-[1.043] lg:tracking-[-2px]"
+            >
+              <span class="hero-mask block"><span class="hero-line block [--hero-d:80ms]">From living rooms</span></span>
+              <span class="hero-mask block"
+                ><span class="hero-line -mb-[0.12em] block pb-[0.12em] text-brand-gradient [--hero-d:190ms]">to factory floors.</span></span
+              >
+            </h1>
+            <p class="hero-rise text-[16px] leading-6 text-pretty text-body [--hero-d:250ms] sm:text-[17px] sm:leading-[26px] xl:text-[18px] xl:leading-7">
+              Bulbs, downlights and panels for your home. Flood, highbay and street lights for your site. Every light
+              is tested at 440V.
+            </p>
+          </div>
+          <div class="hero-rise flex flex-col gap-3 [--hero-d:350ms] sm:flex-row sm:flex-wrap">
+            <a href="/shop/home-lighting" class="btn-primary">Shop home lighting</a>
+            <a href="/bulk-quote" class="btn-secondary">Request a bulk quote</a>
+          </div>
+          <ul
+            class="grid grid-cols-3 gap-x-4 border-t border-hairline pt-5 sm:flex sm:gap-x-10 lg:gap-x-[clamp(24px,2.8vw,40px)] lg:pt-7"
+          >
+            <li class="hero-step flex flex-col gap-1.5 [--hero-d:450ms]">
+              <span class="text-[20px] leading-6 font-medium tracking-[-0.4px] text-ink tabular-nums sm:text-[24px] sm:leading-[29px]">5W–400W</span>
+              <span class="text-[13px] leading-[18px] text-body sm:text-[14px]">From bulbs to flood lights</span>
+            </li>
+            <li class="hero-step flex flex-col gap-1.5 [--hero-d:530ms]">
+              <span class="text-[20px] leading-6 font-medium tracking-[-0.4px] text-ink tabular-nums sm:text-[24px] sm:leading-[29px]">IP66</span>
+              <span class="text-[13px] leading-[18px] text-body sm:text-[14px]">Sealed outdoor fittings</span>
+            </li>
+            <li class="hero-step flex flex-col gap-1.5 [--hero-d:610ms]">
+              <span class="text-[20px] leading-6 font-medium tracking-[-0.4px] text-ink tabular-nums sm:text-[24px] sm:leading-[29px]">440V</span>
+              <span class="text-[13px] leading-[18px] text-body sm:text-[14px]">High-voltage tested</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Use cases: staggered trio on wide layouts, bento (two stacked + one tall) where space is tight.
+             Above-the-fold LCP images: eager, default decoding (async decoding lets the text paint before the photos). -->
+        <div class="order-first min-h-[260px] flex-1 sm:min-h-[360px] md:min-h-[400px] lg:order-none lg:h-full lg:min-h-0 lg:self-stretch lg:py-10">
+          <div
+            class="grid h-full grid-flow-col grid-cols-2 grid-rows-2 gap-2 sm:gap-3 hero-full:flex hero-full:items-end hero-full:gap-4"
+          >
+            <a
+              href="/shop/home-lighting"
+              class="group relative flex min-w-0 flex-col justify-end overflow-hidden p-2 sm:p-3 xl:max-[1440px]:p-2 hero-full:h-3/4 hero-full:flex-1"
+            >
+              <img
+                src="assets/img/space-home-800.webp"
+                srcset="assets/img/space-home-800.webp 800w, assets/img/space-home-1600.webp 1447w"
+                sizes="(min-width: 1280px) 630px, (min-width: 768px) 480px, 240px"
+                width="800"
+                height="534"
+                alt="Living room with a stone feature wall, lit by recessed LED downlights"
+                class="hero-photo media-zoom absolute inset-0 size-full object-cover"
+              />
+              <span class="hero-step relative flex flex-col gap-[3px] bg-canvas px-2.5 py-2 sm:px-3 sm:py-2.5 [--hero-d:450ms]">
+                <span class="flex items-center gap-2 text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">
+                  <span class="size-[7px] shrink-0 rounded-full bg-blue" aria-hidden="true"></span>Homes
+                </span>
+                <span class="text-[12px] leading-[15px] text-body">Bulbs and downlights</span>
+              </span>
+            </a>
+            <a
+              href="/shop/panels-and-tubes"
+              class="group relative flex min-w-0 flex-col justify-end overflow-hidden p-2 sm:p-3 xl:max-[1440px]:p-2 hero-full:h-[89.3%] hero-full:flex-1"
+            >
+              <img
+                src="assets/img/office-panels-800.webp"
+                srcset="assets/img/office-panels-800.webp 800w, assets/img/office-panels-1600.webp 1000w"
+                sizes="(min-width: 1280px) 750px, (min-width: 768px) 540px, 240px"
+                width="800"
+                height="534"
+                alt="Square LED panels set into an office ceiling grid"
+                class="hero-photo media-zoom absolute inset-0 size-full object-cover object-[84%_50%] [--hero-d:120ms]"
+              />
+              <span class="hero-step relative flex flex-col gap-[3px] bg-canvas px-2.5 py-2 sm:px-3 sm:py-2.5 [--hero-d:530ms]">
+                <span class="text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">Offices and shops</span>
+                <span class="text-[12px] leading-[15px] text-body">2×2 panels, tube lights</span>
+              </span>
+            </a>
+            <a
+              href="/shop/industrial-lighting"
+              class="group relative row-span-2 flex min-w-0 flex-col justify-end overflow-hidden p-2 sm:p-3 xl:max-[1440px]:p-2 hero-full:h-full hero-full:flex-1"
+            >
+              <img
+                src="assets/img/project-warehouse-800.webp"
+                srcset="assets/img/project-warehouse-800.webp 800w, assets/img/project-warehouse-1600.webp 1600w"
+                sizes="(min-width: 1024px) 800px, (min-width: 768px) 600px, 400px"
+                width="800"
+                height="531"
+                alt="Large warehouse lit by rows of LED highbay lights"
+                fetchpriority="high"
+                class="hero-photo media-zoom absolute inset-0 size-full object-cover [--hero-d:240ms]"
+              />
+              <span class="hero-step relative flex flex-col gap-[3px] bg-canvas px-2.5 py-2 sm:px-3 sm:py-2.5 [--hero-d:610ms]">
+                <span class="flex items-center gap-2 text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">
+                  <span class="size-[7px] shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Factories
+                </span>
+                <span class="text-[12px] leading-[15px] text-body">Highbay, 100W to 250W</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: power-cut ready -->
+    <div
+      id="hero-slide-2"
+      data-carousel-slide
+      role="group"
+      aria-roledescription="slide"
+      aria-label="2 of 5"
+      class="bg-canvas"
+      inert
+    >
+      <div
+        class="container-page flex h-full flex-col gap-6 pt-4 pb-8 sm:gap-8 sm:pt-6 sm:pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-10 lg:py-0 xl:grid-cols-[minmax(0,500fr)_minmax(0,724fr)] xl:gap-x-14"
+      >
+        <div class="hero-copy flex flex-col gap-6 md:max-w-[560px] lg:max-w-none lg:gap-8">
+          <div class="flex flex-col gap-4 lg:gap-5">
+            <p class="hero-eyebrow eyebrow">Rechargeable LED bulb</p>
+            <h2
+              class="hero-title text-[34px] leading-[1.1] font-light tracking-[-0.8px] text-balance text-ink [--hero-d:80ms] sm:text-[42px] xl:text-wrap sm:tracking-[-1px] lg:text-[clamp(40px,3.47vw,50px)] lg:leading-[1.08] lg:tracking-[-1.4px]"
+            >
+              Light that stays on when the power goes.
+            </h2>
+            <p class="hero-rise text-[16px] leading-6 text-pretty text-body [--hero-d:250ms] sm:text-[17px] sm:leading-[26px]">
+              It charges while the mains is on. When the power cuts out, it keeps the room lit for up to 4.5 hours.
+            </p>
+          </div>
+          <div class="hero-rise flex flex-col gap-3 [--hero-d:350ms] sm:flex-row sm:flex-wrap">
+            <a href="/shop/rechargeable-bulbs" class="btn-primary">Shop rechargeable bulbs</a>
+          </div>
+        </div>
+
+        <div class="order-first min-h-[300px] flex-1 sm:min-h-[380px] md:min-h-[420px] lg:order-none lg:h-full lg:min-h-0 lg:self-stretch lg:py-10">
+          <div class="grid h-full gap-4 hero-full:grid-cols-[minmax(0,448fr)_minmax(0,260fr)]">
+            <div class="relative flex min-w-0 flex-col items-start justify-between gap-3 overflow-hidden bg-night p-3 sm:p-4">
+              <img
+                src="assets/img/power-cut-bulb-800.webp"
+                srcset="assets/img/power-cut-bulb-800.webp 800w, assets/img/power-cut-bulb-1600.webp 1000w"
+                sizes="(min-width: 1280px) 840px, (min-width: 768px) 640px, 100vw"
+                width="800"
+                height="534"
+                alt="A hand holding a glowing rechargeable LED bulb in a dark room"
+                loading="lazy"
+                decoding="async"
+                class="hero-photo absolute inset-0 size-full object-cover"
+              />
+              <div class="relative flex flex-col items-start gap-2">
+                <p class="hero-step flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:450ms]">
+                  <span class="size-[7px] shrink-0 rounded-full bg-blue" aria-hidden="true"></span>Power cut at 9 pm. Still lit.
+                </p>
+                <p class="hero-step flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:530ms] hero-full:hidden">
+                  <span class="size-[7px] shrink-0 rounded-full bg-blue" aria-hidden="true"></span>Fits B22 and E27 holders
+                </p>
+              </div>
+              <a
+                href="/products/rechargeable-led-bulb-9w"
+                class="hero-step group relative flex max-w-full items-center gap-3 bg-canvas p-3 shadow-[0_4px_16px_var(--color-hairline)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgb(5_41_82/0.22)] [--hero-d:610ms] sm:gap-3.5 sm:p-3.5"
+              >
+                <span class="spotlight relative block size-14 shrink-0 bg-surface p-2 sm:size-16">
+                  <img
+                    src="assets/img/rechargeable-bulb.webp"
+                    width="449"
+                    height="900"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    class="size-full object-contain"
+                  />
+                </span>
+                <span class="flex min-w-0 flex-col gap-1.5">
+                  <span class="text-[14px] leading-[17px] font-semibold text-ink transition-colors group-hover:text-blue">
+                    Rechargeable LED bulb, 9W
+                  </span>
+                  <span class="flex flex-wrap items-center gap-x-2 tabular-nums">
+                    <span class="text-[18px] leading-[22px] font-semibold text-ink" data-placeholder="price">₹349</span>
+                    <s class="text-[13px] text-body" data-placeholder="price"><span class="sr-only">MRP </span>₹549</s>
+                    <span class="text-[13px] font-semibold text-blue" data-placeholder="price">36% off</span>
+                  </span>
+                </span>
+              </a>
+            </div>
+            <div class="relative hidden min-w-0 flex-col items-start justify-end overflow-hidden p-4 hero-full:flex">
+              <!-- Not lazy: this tile is display:none in compact layouts, and a lazy image there never settles. -->
+              <img
+                src="assets/img/fit-bulb-800.webp"
+                srcset="assets/img/fit-bulb-800.webp 800w, assets/img/fit-bulb-1600.webp 1000w"
+                sizes="(min-width: 1280px) 840px, 600px"
+                width="800"
+                height="534"
+                alt="A hand fitting an LED bulb into a pendant lamp holder"
+                fetchpriority="low"
+                decoding="async"
+                class="hero-photo absolute inset-0 size-full object-cover [--hero-d:120ms]"
+              />
+              <p class="hero-step relative flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:530ms]">
+                <span class="size-[7px] shrink-0 rounded-full bg-blue" aria-hidden="true"></span>Fits B22 and E27 holders
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: for industry -->
+    <div
+      id="hero-slide-3"
+      data-carousel-slide
+      role="group"
+      aria-roledescription="slide"
+      aria-label="3 of 5"
+      class="bg-canvas"
+      inert
+    >
+      <div
+        class="container-page flex h-full flex-col gap-6 pt-4 pb-8 sm:gap-8 sm:pt-6 sm:pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-10 lg:py-0 xl:grid-cols-[minmax(0,480fr)_minmax(0,744fr)] xl:gap-x-14"
+      >
+        <div class="hero-copy flex flex-col gap-6 md:max-w-[560px] lg:max-w-none lg:gap-8">
+          <div class="flex flex-col gap-4 lg:gap-5">
+            <p class="hero-eyebrow eyebrow">For industry and projects</p>
+            <h2
+              class="hero-title text-[34px] leading-[1.1] font-light tracking-[-0.8px] text-balance text-ink [--hero-d:80ms] sm:text-[42px] xl:text-wrap sm:tracking-[-1px] lg:text-[clamp(40px,3.47vw,50px)] lg:leading-[1.06] lg:tracking-[-1.4px]"
+            >
+              Built for factories, streets and stadiums.
+            </h2>
+            <p class="hero-rise text-[16px] leading-6 text-pretty text-body [--hero-d:250ms] sm:text-[17px] sm:leading-[26px]">
+              Flood, highbay and street lights with 10KV surge protection and IP66 sealing. Custom builds on bulk
+              orders.
+            </p>
+          </div>
+          <div class="hero-rise flex flex-col gap-3 [--hero-d:350ms] sm:flex-row sm:flex-wrap">
+            <a href="/bulk-quote" class="btn-primary">Request a bulk quote</a>
+            <a href="/catalogue" class="btn-secondary px-6">Download catalogue</a>
+          </div>
+        </div>
+
+        <!-- Bento: stadium + (warehouse over street). Pills on wide layouts, two-line labels where tiles are narrow. -->
+        <div class="order-first min-h-[300px] flex-1 sm:min-h-[380px] md:min-h-[420px] lg:order-none lg:h-full lg:min-h-0 lg:self-stretch lg:py-10">
+          <div class="grid h-full grid-cols-2 gap-2 sm:gap-3 hero-full:grid-cols-[minmax(0,428fr)_minmax(0,300fr)] hero-full:gap-4">
+            <a href="/shop/flood-lights" class="group relative flex min-w-0 flex-col items-start justify-end overflow-hidden p-2 sm:p-3 hero-full:p-4">
+              <img
+                src="assets/img/stadium-800.webp"
+                srcset="assets/img/stadium-800.webp 800w, assets/img/stadium-1600.webp 1600w"
+                sizes="(min-width: 1280px) 1080px, (min-width: 768px) 760px, 580px"
+                width="800"
+                height="418"
+                alt="Floodlit football stadium under a dramatic evening sky"
+                loading="lazy"
+                decoding="async"
+                class="hero-photo media-zoom absolute inset-0 size-full object-cover"
+              />
+              <span class="hero-step relative flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:450ms] hero-compact:hidden">
+                <span class="size-2 shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Flood lights · 50W to 400W
+              </span>
+              <span class="hero-step relative hidden w-full flex-col gap-[3px] bg-canvas px-2.5 py-2 hero-compact:flex sm:px-3 sm:py-2.5 [--hero-d:450ms]">
+                <span class="flex items-center gap-2 text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">
+                  <span class="size-[7px] shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Flood lights
+                </span>
+                <span class="text-[12px] leading-[15px] text-body">50W to 400W</span>
+              </span>
+            </a>
+            <div class="grid min-w-0 grid-rows-2 gap-2 sm:gap-3 hero-full:gap-4">
+              <a href="/shop/highbay-lights" class="group relative flex min-w-0 flex-col items-start justify-end overflow-hidden p-2 sm:p-3 hero-full:p-4">
+                <img
+                  src="assets/img/project-warehouse-800.webp"
+                  srcset="assets/img/project-warehouse-800.webp 800w, assets/img/project-warehouse-1600.webp 1600w"
+                  sizes="(min-width: 768px) 420px, 300px"
+                  width="800"
+                  height="531"
+                  alt="Warehouse interior with rows of LED highbay lights under a steel roof"
+                  loading="lazy"
+                  decoding="async"
+                  class="hero-photo media-zoom absolute inset-0 size-full object-cover [--hero-d:120ms]"
+                />
+                <span class="hero-step relative flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:530ms] hero-compact:hidden">
+                  <span class="size-2 shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Highbay · 100W to 250W
+                </span>
+                <span class="hero-step relative hidden w-full flex-col gap-[3px] bg-canvas px-2.5 py-2 hero-compact:flex sm:px-3 sm:py-2.5 [--hero-d:530ms]">
+                  <span class="flex items-center gap-2 text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">
+                    <span class="size-[7px] shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Highbay
+                  </span>
+                  <span class="text-[12px] leading-[15px] text-body">100W to 250W</span>
+                </span>
+              </a>
+              <a href="/shop/street-lights" class="group relative flex min-w-0 flex-col items-start justify-end overflow-hidden p-2 sm:p-3 hero-full:p-4">
+                <img
+                  src="assets/img/space-street-800.webp"
+                  srcset="assets/img/space-street-800.webp 800w, assets/img/space-street-1600.webp 1000w"
+                  sizes="(min-width: 768px) 420px, 300px"
+                  width="800"
+                  height="534"
+                  alt="Curving road at night lit by a line of LED street lights"
+                  loading="lazy"
+                  decoding="async"
+                  class="hero-photo media-zoom absolute inset-0 size-full object-cover [--hero-d:240ms]"
+                />
+                <span class="hero-step relative flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:610ms] hero-compact:hidden">
+                  <span class="size-2 shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Street lights · 25W to 120W
+                </span>
+                <span class="hero-step relative hidden w-full flex-col gap-[3px] bg-canvas px-2.5 py-2 hero-compact:flex sm:px-3 sm:py-2.5 [--hero-d:610ms]">
+                  <span class="flex items-center gap-2 text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">
+                    <span class="size-[7px] shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Street lights
+                  </span>
+                  <span class="text-[12px] leading-[15px] text-body">25W to 120W</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: solar street lights (photo bleeds to the right edge on desktop) -->
+    <div
+      id="hero-slide-4"
+      data-carousel-slide
+      role="group"
+      aria-roledescription="slide"
+      aria-label="4 of 5"
+      class="bg-canvas"
+      inert
+    >
+      <div
+        class="container-page flex h-full flex-col gap-6 pt-4 pb-8 sm:gap-8 sm:pt-6 sm:pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-10 lg:py-0 xl:grid-cols-[minmax(0,504fr)_minmax(0,720fr)] xl:gap-x-14"
+      >
+        <div class="hero-copy flex flex-col items-start gap-5 md:max-w-[560px] lg:max-w-none lg:gap-6">
+          <p class="hero-eyebrow eyebrow">Solar street lights</p>
+          <!-- Both parts are masks (outer span, which carries the type size) holding a line that rises out of it. -->
+          <h2 class="flex items-baseline gap-2.5 text-ink lg:gap-3.5">
+            <span
+              class="hero-mask block text-[88px] leading-[0.92] font-extralight tracking-[-0.04em] sm:text-[120px] lg:text-[clamp(104px,10.4vw,150px)]"
+              ><span class="hero-line block [--hero-d:80ms]">12–14</span></span
+            >
+            <span class="hero-mask relative -top-[0.3em] block text-[22px] font-light sm:text-[26px] lg:text-[clamp(24px,2.08vw,30px)]"
+              ><span class="hero-line block [--hero-d:190ms]">hours</span></span
+            >
+          </h2>
+          <p class="hero-rise text-[16px] leading-6 text-pretty text-body [--hero-d:250ms] sm:text-[17px] sm:leading-[26px]">
+            of light from one day of sun, with no wiring and no electricity bill. A motion sensor brightens the light
+            as people pass.
+          </p>
+          <ul class="hero-step flex flex-wrap gap-2 [--hero-d:300ms]" aria-label="Key specifications">
+            <li class="rounded-full border border-hairline px-3 py-1 text-[13px] leading-4 font-medium text-body tabular-nums">12W, 20W, 25W</li>
+            <li class="rounded-full border border-hairline px-3 py-1 text-[13px] leading-4 font-medium text-body">MPPT charging</li>
+            <li class="rounded-full border border-hairline px-3 py-1 text-[13px] leading-4 font-medium text-body">LiFePO4 battery</li>
+          </ul>
+          <div class="hero-rise flex w-full flex-col gap-3 pt-1 [--hero-d:350ms] sm:w-auto sm:flex-row sm:flex-wrap lg:pt-2">
+            <a href="/shop/solar-street-lights" class="btn-primary">Shop solar lighting</a>
+            <a href="/bulk-quote" class="btn-secondary px-6">Get a project quote</a>
+          </div>
+        </div>
+
+        <div
+          class="hero-bleed relative order-first min-h-[300px] flex-1 overflow-hidden bg-surface sm:min-h-[380px] md:min-h-[420px] lg:order-none lg:h-full lg:min-h-0 lg:self-stretch"
+        >
+          <img
+            src="assets/img/project-solar-800.webp"
+            srcset="assets/img/project-solar-800.webp 800w, assets/img/project-solar-1600.webp 1000w"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            width="800"
+            height="534"
+            alt="Solar-powered street lights with their panels raised against a bright blue sky"
+            loading="lazy"
+            decoding="async"
+            class="hero-photo absolute inset-0 size-full object-cover"
+          />
+          <div class="hero-bleed-frame absolute inset-0 p-3 sm:p-5 lg:p-7">
+            <div class="relative flex flex-col items-start gap-2">
+              <p class="hero-step flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:450ms]">
+                <span class="size-[7px] shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Village and highway roads
+              </p>
+              <p class="hero-step flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-[13px] leading-4 font-semibold text-ink [--hero-d:530ms] hero-full:hidden">
+                <span class="size-[7px] shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Campuses and parking lots
+              </p>
+            </div>
+            <div
+              class="hero-step absolute bottom-7 left-7 hidden h-[176px] w-[240px] flex-col items-start justify-end p-3 shadow-[0_4px_16px_var(--color-hairline)] outline-[6px] -outline-offset-[3px] outline-canvas [--hero-d:530ms] hero-full:flex xl:h-[224px] xl:w-[300px] xl:p-3.5"
+            >
+              <img
+                src="assets/img/space-campus-800.webp"
+                srcset="assets/img/space-campus-800.webp 800w, assets/img/space-campus-1600.webp 1000w"
+                sizes="400px"
+                width="800"
+                height="470"
+                alt="Street light poles lining a wide road under a hazy sunrise sky"
+                fetchpriority="low"
+                decoding="async"
+                class="absolute inset-0 size-full object-cover"
+              />
+              <p class="relative flex items-center gap-2 rounded-full bg-canvas px-3 py-2 text-[12px] leading-4 font-semibold text-ink xl:px-3.5 xl:text-[13px]">
+                <span class="size-[7px] shrink-0 rounded-full bg-ink" aria-hidden="true"></span>Campuses and parking lots
+              </p>
+            </div>
+            <a
+              href="/products/solar-street-light"
+              class="hero-step group absolute right-3 bottom-3 left-3 flex items-center gap-3 bg-canvas p-3 shadow-[0_4px_16px_var(--color-hairline)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgb(5_41_82/0.22)] [--hero-d:610ms] sm:left-auto sm:w-[260px] sm:p-3.5 lg:right-7 lg:bottom-10"
+            >
+              <span class="spotlight relative block size-16 shrink-0 bg-surface p-2 sm:size-[72px]">
+                <img
+                  src="assets/img/solar-street.webp"
+                  width="900"
+                  height="735"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="size-full object-contain"
+                />
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-1">
+                <span class="text-[14px] leading-[17px] font-semibold text-ink transition-colors group-hover:text-blue">Solar street light</span>
+                <span class="text-[12px] leading-[17px] text-body">Panel, lamp and battery in one kit</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: home LED pack -->
+    <div
+      id="hero-slide-5"
+      data-carousel-slide
+      role="group"
+      aria-roledescription="slide"
+      aria-label="5 of 5"
+      class="bg-canvas"
+      inert
+    >
+      <div
+        class="container-page flex h-full flex-col gap-6 pt-4 pb-8 sm:gap-8 sm:pt-6 sm:pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-10 lg:py-0 xl:grid-cols-[minmax(0,440fr)_minmax(0,784fr)] xl:gap-x-14"
+      >
+        <div class="hero-copy flex flex-col gap-6 md:max-w-[520px] lg:max-w-none lg:gap-7">
+          <div class="flex flex-col gap-4 lg:gap-5">
+            <p class="hero-eyebrow eyebrow">Home LED pack</p>
+            <h2
+              class="hero-title text-[34px] leading-[1.1] font-light tracking-[-0.8px] text-balance text-ink [--hero-d:80ms] sm:text-[42px] xl:text-wrap sm:tracking-[-1px] lg:text-[clamp(40px,3.47vw,50px)] lg:leading-[1.08] lg:tracking-[-1.4px]"
+            >
+              One pack lights the whole house.
+            </h2>
+            <p class="hero-rise text-[16px] leading-6 text-pretty text-body [--hero-d:250ms] sm:text-[17px] sm:leading-[26px]">
+              Ten 9W LED bulbs with B22 bases, built for 90V to 300V and protected against 4KV surges.
+            </p>
+          </div>
+          <div class="hero-step flex flex-col gap-1.5 border-y border-hairline py-4 [--hero-d:300ms] lg:py-5">
+            <p class="flex flex-wrap items-center gap-x-3 tabular-nums">
+              <span class="text-[32px] leading-10 font-medium tracking-[-0.8px] text-ink lg:text-[36px] lg:leading-[44px]" data-placeholder="price">₹799</span>
+              <s class="text-[16px] text-body" data-placeholder="price"><span class="sr-only">MRP </span>₹1,500</s>
+              <span class="text-[16px] font-semibold text-blue" data-placeholder="price">47% off</span>
+            </p>
+            <p class="text-[14px] leading-[18px] text-body" data-placeholder="offer">Under ₹80 a bulb, delivered free.</p>
+          </div>
+          <div class="hero-rise flex flex-col gap-3 [--hero-d:350ms] sm:flex-row sm:flex-wrap">
+            <form action="/cart" method="post" class="flex">
+              <input type="hidden" name="sku" value="led-bulb-9w-b22-pack-10" />
+              <button type="submit" class="btn-primary w-full px-[26px]">
+                <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                  <path d="M3.103 6.034h17.794" />
+                  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
+                </svg>
+                Add pack to cart
+              </button>
+            </form>
+            <a href="/shop/led-bulb-packs" class="btn-secondary px-[22px]">See all packs</a>
+          </div>
+        </div>
+
+        <!-- Rooms: three equal tiles on wide layouts, bento (two stacked + one tall) where space is tight. -->
+        <div class="order-first min-h-[300px] flex-1 sm:min-h-[380px] md:min-h-[420px] lg:order-none lg:h-full lg:min-h-0 lg:self-stretch lg:py-10">
+          <div
+            class="grid h-full grid-flow-col grid-cols-2 grid-rows-2 gap-2 sm:gap-3 hero-full:grid-flow-row hero-full:grid-cols-3 hero-full:grid-rows-1 hero-full:gap-4"
+          >
+            <div class="relative flex min-w-0 flex-col items-start justify-between overflow-hidden p-2 sm:p-3.5">
+              <img
+                src="assets/img/space-home-800.webp"
+                srcset="assets/img/space-home-800.webp 800w, assets/img/space-home-1600.webp 1447w"
+                sizes="(min-width: 1280px) 840px, (min-width: 768px) 600px, 300px"
+                width="800"
+                height="534"
+                alt="Living room with a fireplace and a stone feature wall under warm downlights"
+                loading="lazy"
+                decoding="async"
+                class="hero-photo absolute inset-0 size-full object-cover"
+              />
+              <span class="hero-step relative grid size-10 place-items-center rounded-full bg-canvas text-[16px] font-medium text-ink [--hero-d:450ms] sm:size-14 sm:text-[20px]" aria-hidden="true">×3</span>
+              <span class="hero-step relative flex w-full flex-col gap-[3px] bg-canvas px-2.5 py-2 sm:px-3 sm:py-2.5 [--hero-d:450ms]">
+                <span class="text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">Living room</span>
+                <span class="text-[12px] leading-[15px] text-body">3 bulbs</span>
+              </span>
+            </div>
+            <div class="relative flex min-w-0 flex-col items-start justify-between overflow-hidden p-2 sm:p-3.5">
+              <img
+                src="assets/img/space-kitchen-800.webp"
+                srcset="assets/img/space-kitchen-800.webp 800w, assets/img/space-kitchen-1600.webp 1000w"
+                sizes="(min-width: 1280px) 840px, (min-width: 768px) 600px, 300px"
+                width="800"
+                height="534"
+                alt="Modern kitchen with a white worktop, wooden cabinets and a wall clock"
+                loading="lazy"
+                decoding="async"
+                class="hero-photo absolute inset-0 size-full object-cover [--hero-d:120ms]"
+              />
+              <span class="hero-step relative grid size-10 place-items-center rounded-full bg-canvas text-[16px] font-medium text-ink [--hero-d:530ms] sm:size-14 sm:text-[20px]" aria-hidden="true">×2</span>
+              <span class="hero-step relative flex w-full flex-col gap-[3px] bg-canvas px-2.5 py-2 sm:px-3 sm:py-2.5 [--hero-d:530ms]">
+                <span class="text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">Kitchen</span>
+                <span class="text-[12px] leading-[15px] text-body">2 bulbs</span>
+              </span>
+            </div>
+            <div class="relative row-span-2 flex min-w-0 flex-col items-start justify-between overflow-hidden p-2 sm:p-3.5 hero-full:row-span-1">
+              <img
+                src="assets/img/door-home-800.webp"
+                srcset="assets/img/door-home-800.webp 800w, assets/img/door-home-1600.webp 1600w"
+                sizes="(min-width: 1280px) 840px, (min-width: 768px) 600px, 300px"
+                width="800"
+                height="534"
+                alt="A hand fitting an LED bulb under a white ceiling lampshade"
+                loading="lazy"
+                decoding="async"
+                class="hero-photo absolute inset-0 size-full object-cover object-[78%_50%] [--hero-d:240ms]"
+              />
+              <span class="hero-step relative grid size-10 place-items-center rounded-full bg-canvas text-[16px] font-medium text-ink [--hero-d:610ms] sm:size-14 sm:text-[20px]" aria-hidden="true">×5</span>
+              <span class="hero-step relative flex w-full flex-col gap-[3px] bg-canvas px-2.5 py-2 sm:px-3 sm:py-2.5 [--hero-d:610ms]">
+                <span class="text-[13px] leading-[17px] font-semibold text-ink sm:text-[14px]">Bedrooms and hall</span>
+                <span class="text-[12px] leading-[15px] text-body">5 bulbs</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner controls: tabs with progress, pause/play, previous/next. Hidden when scripting is off (nothing to drive them). -->
+  <div data-carousel-controls class="border-t border-hairline noscript:hidden">
+    <div class="container-page flex h-16 items-stretch gap-3 sm:gap-6 lg:h-[79px] lg:gap-10">
+      <div class="flex min-w-0 flex-1 gap-2 sm:gap-3 lg:gap-4 xl:gap-6">
+        <button type="button" data-carousel-tab aria-controls="hero-slide-1" aria-current="true" class="group/tab flex min-w-0 flex-1 flex-col justify-center gap-2.5 text-left lg:gap-3.5">
+          <span class="relative block h-0.5 w-full overflow-hidden bg-hairline transition-colors group-hover/tab:bg-ink/20 group-aria-[current=true]/tab:bg-hairline">
+            <span class="hero-progress absolute inset-0 bg-brand-gradient"></span>
+          </span>
+          <span class="flex items-center gap-2.5 leading-[17px] whitespace-nowrap">
+            <span class="text-[13px] font-semibold text-body/85 tabular-nums transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:text-ink lg:max-xl:hidden">01</span>
+            <span class="sr-only text-[14px] font-medium text-body transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:font-semibold group-aria-[current=true]/tab:text-ink lg:not-sr-only">The full range</span>
+          </span>
+        </button>
+        <button type="button" data-carousel-tab aria-controls="hero-slide-2" aria-current="false" class="group/tab flex min-w-0 flex-1 flex-col justify-center gap-2.5 text-left lg:gap-3.5">
+          <span class="relative block h-0.5 w-full overflow-hidden bg-hairline transition-colors group-hover/tab:bg-ink/20 group-aria-[current=true]/tab:bg-hairline">
+            <span class="hero-progress absolute inset-0 bg-brand-gradient"></span>
+          </span>
+          <span class="flex items-center gap-2.5 leading-[17px] whitespace-nowrap">
+            <span class="text-[13px] font-semibold text-body/85 tabular-nums transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:text-ink lg:max-xl:hidden">02</span>
+            <span class="sr-only text-[14px] font-medium text-body transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:font-semibold group-aria-[current=true]/tab:text-ink lg:not-sr-only">Power-cut ready</span>
+          </span>
+        </button>
+        <button type="button" data-carousel-tab aria-controls="hero-slide-3" aria-current="false" class="group/tab flex min-w-0 flex-1 flex-col justify-center gap-2.5 text-left lg:gap-3.5">
+          <span class="relative block h-0.5 w-full overflow-hidden bg-hairline transition-colors group-hover/tab:bg-ink/20 group-aria-[current=true]/tab:bg-hairline">
+            <span class="hero-progress absolute inset-0 bg-brand-gradient"></span>
+          </span>
+          <span class="flex items-center gap-2.5 leading-[17px] whitespace-nowrap">
+            <span class="text-[13px] font-semibold text-body/85 tabular-nums transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:text-ink lg:max-xl:hidden">03</span>
+            <span class="sr-only text-[14px] font-medium text-body transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:font-semibold group-aria-[current=true]/tab:text-ink lg:not-sr-only">For industry</span>
+          </span>
+        </button>
+        <button type="button" data-carousel-tab aria-controls="hero-slide-4" aria-current="false" class="group/tab flex min-w-0 flex-1 flex-col justify-center gap-2.5 text-left lg:gap-3.5">
+          <span class="relative block h-0.5 w-full overflow-hidden bg-hairline transition-colors group-hover/tab:bg-ink/20 group-aria-[current=true]/tab:bg-hairline">
+            <span class="hero-progress absolute inset-0 bg-brand-gradient"></span>
+          </span>
+          <span class="flex items-center gap-2.5 leading-[17px] whitespace-nowrap">
+            <span class="text-[13px] font-semibold text-body/85 tabular-nums transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:text-ink lg:max-xl:hidden">04</span>
+            <span class="sr-only text-[14px] font-medium text-body transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:font-semibold group-aria-[current=true]/tab:text-ink lg:not-sr-only">Solar street lights</span>
+          </span>
+        </button>
+        <button type="button" data-carousel-tab aria-controls="hero-slide-5" aria-current="false" class="group/tab flex min-w-0 flex-1 flex-col justify-center gap-2.5 text-left lg:gap-3.5">
+          <span class="relative block h-0.5 w-full overflow-hidden bg-hairline transition-colors group-hover/tab:bg-ink/20 group-aria-[current=true]/tab:bg-hairline">
+            <span class="hero-progress absolute inset-0 bg-brand-gradient"></span>
+          </span>
+          <span class="flex items-center gap-2.5 leading-[17px] whitespace-nowrap">
+            <span class="text-[13px] font-semibold text-body/85 tabular-nums transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:text-ink lg:max-xl:hidden">05</span>
+            <span class="sr-only text-[14px] font-medium text-body transition-colors group-hover/tab:text-ink group-aria-[current=true]/tab:font-semibold group-aria-[current=true]/tab:text-ink lg:not-sr-only">Home LED pack</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <!-- Autoplay is off under reduced motion, so the pause button only exists when there is something to pause. -->
+        <button
+          type="button"
+          data-carousel-pause
+          aria-label="Pause slideshow"
+          class="grid size-11 place-items-center rounded-full border border-hairline text-ink transition-colors hover:border-ink hover:bg-white motion-reduce:hidden sm:mr-2"
+        >
+          <svg class="size-4 group-data-[user-paused]/carousel:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="14" y="3" width="5" height="18" rx="1" />
+            <rect x="5" y="3" width="5" height="18" rx="1" />
+          </svg>
+          <svg class="hidden size-4 group-data-[user-paused]/carousel:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-carousel-prev
+          aria-controls="hero-slides"
+          aria-label="Previous slide"
+          class="group/arrow hidden size-11 place-items-center rounded-full border border-hairline text-ink transition-colors hover:border-ink hover:bg-white sm:grid"
+        >
+          <svg class="size-[18px] transition-transform duration-[600ms] ease-luxe motion-safe:group-hover/arrow:-translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-carousel-next
+          aria-controls="hero-slides"
+          aria-label="Next slide"
+          class="group/arrow hidden size-11 place-items-center rounded-full border border-hairline text-ink transition-colors hover:border-ink hover:bg-white sm:grid"
+        >
+          <svg class="size-[18px] transition-transform duration-[600ms] ease-luxe motion-safe:group-hover/arrow:translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

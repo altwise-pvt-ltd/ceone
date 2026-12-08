@@ -1,0 +1,188 @@
+/* Section-specific CSS for 03-hero (only what Tailwind utilities cannot express: keyframes, masks, complex gradients). */
+
+/*
+ * Media compositions. "full" = the design's compositions (staggered trio, photo pairs, inset photo);
+ * "compact" = bento/one-photo variants for widths where the full ones would cramp their captions:
+ * phones (< 768px) and the narrow two-column desktop (1024–1279px).
+ */
+@custom-variant hero-compact {
+  @media (width < 48rem) {
+    @slot;
+  }
+  @media (64rem <= width < 80rem) {
+    @slot;
+  }
+}
+@custom-variant hero-full {
+  @media (48rem <= width < 64rem) {
+    @slot;
+  }
+  @media (width >= 80rem) {
+    @slot;
+  }
+}
+
+/* Slides share one grid cell. The incoming slide fades in on top; the outgoing one stays opaque underneath
+   until it is covered, then hides, so the cross-fade never dips to the background. */
+[data-carousel-viewport] {
+  touch-action: pan-y pinch-zoom;
+}
+[data-carousel-slide] {
+  grid-area: 1 / 1;
+  z-index: 0;
+  transition:
+    opacity 1s var(--ease-glide),
+    visibility 0s;
+}
+[data-carousel-slide]:not([inert]) {
+  z-index: 1;
+}
+[data-carousel-slide][inert] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0s 1s,
+    visibility 0s 1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-carousel-slide] {
+    transition:
+      opacity 0.2s linear,
+      visibility 0s;
+  }
+  [data-carousel-slide][inert] {
+    transition:
+      opacity 0s 0.2s,
+      visibility 0s 0.2s;
+  }
+}
+
+/*
+ * Slide intro: "lights up" (BRIEF.md › Motion). Pure CSS, so it plays on first paint (slide 1 never waits for
+ * motion.js) and again every time a slide becomes active. Order: photos light on (0/120/240ms) → eyebrow fades
+ * as its dash draws → title lines rise out of masks (80/190ms) → body (250) → price/chips (300) → actions (350)
+ * → stats and photo captions step in (450/530/610). Settled by ~1.6s; the photos then drift slowly to 1.05.
+ *
+ * --hero-d   per-element delay, set in the markup with [--hero-d:…].
+ * --hero-base  0 on first load; 0.3s on slides that arrive through a change ([data-carousel-arrived], set by
+ *              carousel.js), so their intro plays while the 1s cross-fade is visible rather than under it.
+ * [data-carousel-leaving] (carousel.js, for the length of the cross-fade) keeps the outgoing slide's animations
+ * running beneath the incoming one, so nothing on it snaps back mid-fade.
+ * Every animation fills backwards (none forwards except the drift, which holds its end until the slide leaves),
+ * so the at-rest state is exactly the design. Reduced motion: none of this; just the 0.2s cross-fade above.
+ */
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-carousel-slide] {
+    --hero-base: 0s;
+  }
+  [data-carousel-slide][data-carousel-arrived] {
+    --hero-base: 0.3s;
+  }
+
+  /* Title masks: the clip reaches past the line box so ascenders, descenders and gradient text are never cut. */
+  .hero-mask {
+    clip-path: inset(-0.25em -0.5em -0.2em -0.5em);
+  }
+
+  :is([data-carousel-slide]:not([inert]), [data-carousel-slide][data-carousel-leaving]) {
+    .hero-eyebrow {
+      animation: ce-fade 1s var(--ease-luxe) var(--hero-base) backwards;
+    }
+    .hero-eyebrow::before {
+      transform-origin: left center;
+      animation: ce-draw 1s var(--ease-luxe) calc(var(--hero-base) + 0.1s) backwards;
+    }
+    .hero-line {
+      animation: ce-line 1.2s var(--ease-luxe) calc(var(--hero-base) + var(--hero-d, 0s)) backwards;
+    }
+    .hero-title {
+      animation: ce-title var(--motion-title) var(--ease-luxe) calc(var(--hero-base) + var(--hero-d, 0s)) backwards;
+    }
+    .hero-rise {
+      animation: ce-rise var(--motion-reveal) var(--ease-luxe) calc(var(--hero-base) + var(--hero-d, 0s)) backwards;
+    }
+    /* Small things on and beside the photos (stats, captions, pills, product cards) travel half as far. */
+    .hero-step {
+      --motion-rise: 14px;
+      animation: ce-rise 1s var(--ease-luxe) calc(var(--hero-base) + var(--hero-d, 0s)) backwards;
+    }
+    /* Photos: light on (dim, slightly zoomed → clear), then a slow Ken Burns drift on `transform` over the slide
+       interval plus the fade. The drift is additive, so it rides on top of the light-on settle; hover zoom
+       (media-zoom) uses the separate `scale` property and composes with both. Never transparent: slide 1 holds
+       the LCP image. */
+    .hero-photo {
+      animation:
+        ce-lights-on 1.8s var(--ease-luxe) calc(var(--hero-base) + var(--hero-d, 0s)) backwards,
+        hero-drift calc(var(--hero-interval, 7s) + 1s) linear calc(var(--hero-base) + var(--hero-d, 0s)) forwards;
+      animation-composition: replace, add;
+    }
+  }
+
+  /* The outgoing slide's copy clears early, so two headlines never ghost over each other mid-fade; its photos
+     stay to dissolve beneath the incoming slide. */
+  [data-carousel-slide][inert][data-carousel-leaving] .hero-copy {
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out-soft);
+  }
+
+  /* The pause button stops the drift too (WCAG 2.2.2); the short intro always completes. */
+  [data-carousel][data-user-paused] .hero-photo {
+    animation-play-state: running, paused;
+  }
+}
+
+@media print {
+  [data-carousel-slide] *,
+  [data-carousel-slide] *::before {
+    animation: none !important;
+  }
+}
+
+/* Tab progress. Static (no autoplay, reduced motion, no JS): the active tab shows the design's 88/210 marker.
+   Autoplay: the bar fills over the slide interval; carousel.js advances on animationend. */
+.hero-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+[data-carousel-tab][aria-current="true"] .hero-progress {
+  transform: scaleX(0.42);
+}
+[data-carousel][data-autoplay] [data-carousel-tab][aria-current="true"] .hero-progress {
+  animation: hero-progress var(--hero-interval, 7s) linear forwards;
+}
+[data-carousel][data-paused] [data-carousel-tab][aria-current="true"] .hero-progress {
+  animation-play-state: paused;
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Slide 4: the photo bleeds past the container padding to the viewport's right edge (values mirror
+   container-page: 48px at lg, 80px at xl, centred 1440px frame beyond). Overlays stay inside the 1440 frame. */
+@media (width >= 64rem) {
+  .hero-bleed {
+    margin-right: -3rem;
+  }
+}
+@media (width >= 80rem) {
+  .hero-bleed {
+    margin-right: calc(min(0px, (1440px - 100vw) / 2) - 5rem);
+  }
+  .hero-bleed-frame {
+    right: max(0px, (100vw - 1440px) / 2);
+  }
+}

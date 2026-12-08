@@ -1,0 +1,162 @@
+<!-- 05 · Shop by category (design node BVMHh). Each audience row = lead photo + four category tiles.
+     ≥1280: one row, photo 416 : tiles 200 as designed. 768–1279: photo banner over a 4-up tile row. <768: snap rail (photo first). -->
+<section data-section="05-categories" id="categories" aria-labelledby="categories-title" class="bg-canvas pt-16 pb-4 md:pt-24 xl:pt-28 xl:pb-6">
+  <div class="container-page flex flex-col gap-12 md:gap-16 xl:gap-18">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <h2 id="categories-title" data-reveal="title" class="h2 text-balance lg:leading-[1.2]">Shop by category.</h2>
+      <p data-reveal data-reveal-delay="2" class="max-w-[420px] text-[15px] leading-[1.65] text-pretty text-body sm:text-base sm:leading-[26px] lg:w-[420px] lg:shrink-0">
+        One maker for the bulb in your living room and the floodlight over your yard.
+      </p>
+    </div>
+
+    <!-- For homes -->
+    <div class="flex flex-col gap-5 md:gap-7" role="group" aria-labelledby="categories-homes">
+      <div class="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
+        <div class="flex flex-col gap-2.5">
+          <p data-reveal="fade" class="flex items-center gap-2.5 text-[13px] leading-[1.2] font-semibold tracking-[1.4px] text-body uppercase">
+            <span class="size-2 shrink-0 rounded-full bg-blue" aria-hidden="true"></span>For homes
+          </p>
+          <h3 id="categories-homes" data-reveal data-reveal-delay="1" class="text-[22px] leading-[1.2] font-normal tracking-[-0.4px] text-balance text-ink sm:text-[26px]">Bright, steady light for every room.</h3>
+        </div>
+        <a href="/shop/home-lighting" data-reveal data-reveal-delay="2" class="group/arrow link-arrow shrink-0 underline decoration-ink decoration-1 underline-offset-[6px] hover:decoration-transparent md:mb-[3px]">
+          Shop all home lighting
+          <svg class="size-4 motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-luxe motion-safe:group-hover/arrow:translate-x-1 motion-safe:group-focus-visible/arrow:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </a>
+      </div>
+      <ul role="list" data-reveal-stagger data-reveal-delay="1" class="-mx-5 -my-1 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto max-md:overflow-y-hidden px-5 py-1 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:my-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:py-0 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] xl:grid-cols-[416fr_200fr_200fr_200fr_200fr] [&::-webkit-scrollbar]:hidden">
+        <li class="relative w-[78%] shrink-0 snap-start overflow-hidden bg-surface sm:w-[56%] md:col-span-4 md:aspect-[12/5] md:w-auto lg:col-span-1 lg:aspect-auto">
+          <img
+            src="assets/img/door-home-800.webp"
+            srcset="assets/img/door-home-800.webp 800w, assets/img/door-home-1600.webp 1600w"
+            sizes="(min-width: 1440px) 416px, (min-width: 1280px) 29vw, (min-width: 1024px) 22vw, (min-width: 768px) calc(100vw - 64px), (min-width: 640px) 52vw, 72vw"
+            width="800"
+            height="534"
+            alt="A hand fitting an LED bulb into a white pendant lamp at home"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 size-full object-cover object-[62%_50%] md:object-[50%_32%] lg:object-[66%_50%] xl:object-center"
+          />
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/led-bulbs" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface px-[11%] py-[15%]">
+              <img src="assets/img/led-bulb.webp" width="900" height="501" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">LED bulbs</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">5W to 23W<span class="max-[1379px]:hidden"> · </span><span class="max-[1379px]:block" data-placeholder="price">from ₹99</span></span>
+            </span>
+          </a>
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/rechargeable-bulbs" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface p-[15%]">
+              <img src="assets/img/rechargeable-bulb.webp" width="449" height="900" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">Rechargeable bulbs</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">4–4.5 hr backup<span class="max-[1379px]:hidden"> · </span><span class="max-[1379px]:block" data-placeholder="price">from ₹349</span></span>
+            </span>
+          </a>
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/downlights" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface p-[20%]">
+              <img src="assets/img/downlight-round.webp" width="573" height="602" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">Downlights</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">5W to 20W<span class="max-[1379px]:hidden"> · </span><span class="max-[1379px]:block" data-placeholder="price">from ₹299</span></span>
+            </span>
+          </a>
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/panels" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface p-[18%]">
+              <img src="assets/img/panel-2x2.webp" width="729" height="900" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">2×2 panels</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">36W and 45W<span class="max-[1379px]:hidden"> · </span><span class="max-[1379px]:block" data-placeholder="price">from ₹1,499</span></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- For industry and outdoors -->
+    <div class="flex flex-col gap-5 md:gap-7" role="group" aria-labelledby="categories-industry">
+      <div class="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
+        <div class="flex flex-col gap-2.5">
+          <p data-reveal="fade" class="flex items-center gap-2.5 text-[13px] leading-[1.2] font-semibold tracking-[1.4px] text-body uppercase">
+            <span class="size-2 shrink-0 rounded-full bg-ink" aria-hidden="true"></span>For industry and outdoors
+          </p>
+          <h3 id="categories-industry" data-reveal data-reveal-delay="1" class="text-[22px] leading-[1.2] font-normal tracking-[-0.4px] text-balance text-ink sm:text-[26px]">Rugged light for factories, streets and sites.</h3>
+        </div>
+        <a href="/bulk-quote" data-reveal data-reveal-delay="2" class="group/arrow link-arrow shrink-0 underline decoration-ink decoration-1 underline-offset-[6px] hover:decoration-transparent md:mb-[3px]">
+          Request a bulk quote
+          <svg class="size-4 motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-luxe motion-safe:group-hover/arrow:translate-x-1 motion-safe:group-focus-visible/arrow:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </a>
+      </div>
+      <ul role="list" data-reveal-stagger data-reveal-delay="1" class="-mx-5 -my-1 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto max-md:overflow-y-hidden px-5 py-1 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:my-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:py-0 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] xl:grid-cols-[416fr_200fr_200fr_200fr_200fr] [&::-webkit-scrollbar]:hidden">
+        <li class="relative w-[78%] shrink-0 snap-start overflow-hidden bg-surface sm:w-[56%] md:col-span-4 md:aspect-[12/5] md:w-auto lg:col-span-1 lg:aspect-auto">
+          <img
+            src="assets/img/stadium-800.webp"
+            srcset="assets/img/stadium-800.webp 800w, assets/img/stadium-1600.webp 1600w"
+            sizes="(min-width: 1440px) 416px, (min-width: 1280px) 29vw, (min-width: 1024px) 22vw, (min-width: 768px) calc(100vw - 64px), (min-width: 640px) 52vw, 72vw"
+            width="800"
+            height="418"
+            alt="A stadium under floodlights at dusk, seen from the stands"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 size-full object-cover object-[55%_50%] md:object-[50%_55%] lg:object-[62%_50%] xl:object-center"
+          />
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/flood-lights" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface p-[18%]">
+              <img src="assets/img/flood-light.webp" width="542" height="635" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">Flood lights</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">50W to 400W · IP66</span>
+            </span>
+          </a>
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/highbay-lights" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface p-[18%]">
+              <img src="assets/img/highbay.webp" width="521" height="647" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">Highbay lights</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">100W to 250W · IP66</span>
+            </span>
+          </a>
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/street-lights" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface px-[15%] py-[9%]">
+              <img src="assets/img/street-light.webp" width="397" height="900" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">Street lights</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">25W to 120W · IP66</span>
+            </span>
+          </a>
+        </li>
+        <li class="w-[44%] shrink-0 snap-start sm:w-[32%] md:w-auto">
+          <a href="/shop/solar-street-lights" class="group flex h-full flex-col gap-3 md:gap-4">
+            <span class="spotlight relative block aspect-[200/248] overflow-hidden bg-surface px-[9%] py-[12%]">
+              <img src="assets/img/solar-street.webp" width="900" height="735" alt="" loading="lazy" decoding="async" class="size-full object-contain media-zoom" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="text-[15px] leading-tight font-medium text-ink transition-colors group-hover:text-blue sm:text-base xl:leading-[1.2]">Solar street lights</span>
+              <span class="text-[13px] leading-snug text-body tabular-nums sm:text-sm xl:leading-[1.2]">12–14 hr backup</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

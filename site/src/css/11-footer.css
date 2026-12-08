@@ -1,0 +1,7 @@
+/* Section-specific CSS for 11-footer (only what Tailwind utilities cannot express: keyframes, masks, complex gradients). */
+
+/* The page settles here: the footer's columns rise a shorter distance than the content above (ce-rise reads
+   --motion-rise from the element it animates), so they step in quietly rather than make an entrance. */
+[data-section="11-footer"] {
+  --motion-rise: 16px;
+}
