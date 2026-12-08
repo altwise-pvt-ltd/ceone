@@ -1,3 +1,7 @@
+# Claude Code config and agents stay local only.
+.claude/
+CLAUDE.md
+
 # Source documents (supplier brochure, trademark papers, etc.) stay local only.
 *.pdf
 *.doc
